@@ -1,0 +1,18 @@
+# Christmas theme: warm snow-white page, holly red buttons, pine green accents.
+# The dark green "Christmas night" theme is saved in theme-christmas-night.toml (copy it over this file to switch).
+[theme]
+base = "light"
+primaryColor = "#B3261E"
+linkColor = "#1F6F43"
+backgroundColor = "#FFFBF5"
+secondaryBackgroundColor = "#F3EADB"
+textColor = "#1E2B22"
+borderColor = "#E4D5BE"
+redColor = "#B3261E"
+greenColor = "#1F6F43"
+font = "Nunito:https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap"
+headingFont = "'Playfair Display':https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap"
+headingFontWeights = [700, 700, 700, 700, 700, 700]
+baseRadius = "large"
+dataframeHeaderBackgroundColor = "#1F6F43"
+dataframeHeaderTextColor = "#FFFFFF"

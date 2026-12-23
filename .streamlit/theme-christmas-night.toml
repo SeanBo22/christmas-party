@@ -1,0 +1,18 @@
+# "Christmas night" theme: deep pine green page, cream text, holly red buttons, gold links.
+[theme]
+base = "dark"
+primaryColor = "#C8312A"
+linkColor = "#E9C46A"
+backgroundColor = "#0F2A1D"
+secondaryBackgroundColor = "#1A4230"
+textColor = "#F7F1E3"
+borderColor = "#2F5E46"
+redColor = "#F07167"
+greenColor = "#8FD694"
+yellowColor = "#E9C46A"
+font = "Nunito:https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap"
+headingFont = "'Playfair Display':https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap"
+headingFontWeights = [700, 700, 700, 700, 700, 700]
+baseRadius = "large"
+dataframeHeaderBackgroundColor = "#8E1F1A"
+dataframeHeaderTextColor = "#FFFFFF"
