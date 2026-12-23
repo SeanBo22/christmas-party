@@ -1,4 +1,5 @@
-from datetime import date
+from datetime import date, datetime
+from zoneinfo import ZoneInfo
 from pathlib import Path
 
 import pandas as pd
@@ -7,6 +8,7 @@ import streamlit as st
 # ---- Party details (edit these) ----
 TITLE = "Christmas party"
 PARTY_DATE = date(2027, 1, 9)
+TIMEZONE = ZoneInfo("America/Denver")  # Mountain time, so the countdown flips at local midnight
 DATE_LONG = "Saturday, January 9"
 DATE_SHORT = "Jan 9"
 TIME = "6:30 PM"
@@ -103,8 +105,13 @@ st.markdown(
     text_alignment="center",
 )
 
-days_left = (PARTY_DATE - date.today()).days
-countdown = "Today! 🎉" if days_left == 0 else ("See you next year" if days_left < 0 else f"{days_left}")
+days_left = (PARTY_DATE - datetime.now(TIMEZONE).date()).days
+if days_left > 0:
+    countdown = f"{days_left}"
+elif days_left == 0:
+    countdown = "Today! 🎉"
+else:
+    countdown = "Thanks for coming! 🎄"
 
 with st.grid(3):
     st.metric("Date", DATE_SHORT, border=True)
