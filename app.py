@@ -73,6 +73,7 @@ def save_data(df):
 
 def upsert(name, rsvp, bringing, white_elephant, original_name=None):
     """Add or update one guest, re-reading first so we don't overwrite someone else's RSVP."""
+    name, bringing = name[:60], bringing[:150]  # quiet length limits (no on-screen counter)
     df = read_fresh()
     match_name = (original_name or name).lower()
     row = [name, rsvp, bringing, white_elephant]
@@ -91,6 +92,17 @@ def remove(name):
     df = read_fresh()
     save_data(df[df["name"].str.lower() != name.lower()])
 
+
+# Hide the small "Press Enter to submit form" hint under the name and bringing boxes.
+# Streamlit has no setting for it; this targets only those keyed inputs.
+st.html(
+    """<style>
+    .st-key-rsvp_name [data-testid="InputInstructions"],
+    .st-key-rsvp_bringing [data-testid="InputInstructions"],
+    [class*="st-key-en_"] [data-testid="InputInstructions"],
+    [class*="st-key-eb_"] [data-testid="InputInstructions"] { display: none; }
+    </style>"""
+)
 
 # ---- Header ----
 days_left = (PARTY_DATE - datetime.now(TIMEZONE).date()).days
@@ -122,7 +134,7 @@ st.subheader("RSVP", icon=":material/mail:")
 
 with st.form("rsvp_form", clear_on_submit=True):
     name = st.text_input(
-        "Your name", placeholder="Jane Doe", max_chars=60, required=True, key="rsvp_name"
+        "Your name", placeholder="Jane Doe", required=True, key="rsvp_name"
     )
     rsvp = st.segmented_control(
         "Are you coming?", RSVP_OPTIONS, default="Attending", required=True, key="rsvp_status"
@@ -130,7 +142,6 @@ with st.form("rsvp_form", clear_on_submit=True):
     bringing = st.text_input(
         "What are you bringing?",
         placeholder="e.g. cookies, eggnog, chips & dip",
-        max_chars=100,
         key="rsvp_bringing",
     )
     white_elephant = st.segmented_control(
@@ -195,7 +206,7 @@ else:
         k = selected_name  # keys tied to the guest so fields refresh when the name changes
 
         with st.form("edit_rsvp", border=False):
-            edit_name = st.text_input("Name", value=selected["name"], max_chars=60, key=f"en_{k}")
+            edit_name = st.text_input("Name", value=selected["name"], key=f"en_{k}")
             edit_rsvp = st.segmented_control(
                 "Are you coming?",
                 RSVP_OPTIONS,
@@ -204,7 +215,7 @@ else:
                 key=f"er_{k}",
             )
             edit_bringing = st.text_input(
-                "What are you bringing?", value=selected["bringing"], max_chars=100, key=f"eb_{k}"
+                "What are you bringing?", value=selected["bringing"], key=f"eb_{k}"
             )
             edit_white_elephant = st.segmented_control(
                 "Joining the white elephant?",
