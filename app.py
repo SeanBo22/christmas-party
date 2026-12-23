@@ -196,7 +196,7 @@ else:
     st.table(
         # st.table wraps long text, so every column fits on small phones.
         df.rename(
-            columns={"name": "Guest", "rsvp": "RSVP", "bringing": "Bringing", "white_elephant": "Swap"}
+            columns={"name": "Guest", "rsvp": "RSVP", "bringing": "Bringing", "white_elephant": "🎁"}
         ),
         hide_index=True,
         alt=f"Guest list: {attending} attending, {maybe} maybe, {playing} in the white elephant",
