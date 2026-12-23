@@ -122,10 +122,10 @@ else:
     countdown = "Thanks for coming!"
 
 st.title(f"{TITLE} 🎄", text_alignment="center")
-st.markdown(
-    f"### :red[:material/event: {DATE_LONG}] &nbsp; :green[:material/schedule: {TIME}]",
-    text_alignment="center",
-)
+# Date and time are separate pieces so on narrow phones the time wraps as a unit (icon included).
+with st.container(horizontal=True, horizontal_alignment="center", gap="small"):
+    st.markdown(f"#### :red[:material/event: {DATE_LONG}]", width="content")
+    st.markdown(f"#### :green[:material/schedule: {TIME}]", width="content")
 with st.container(horizontal=True, horizontal_alignment="center"):
     st.badge(countdown, icon=":material/ac_unit:", color="red")
 

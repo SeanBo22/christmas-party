@@ -13,6 +13,8 @@ greenColor = "#1F6F43"
 font = "Nunito:https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap"
 headingFont = "'Playfair Display':https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap"
 headingFontWeights = [700, 700, 700, 700, 700, 700]
+# Smaller than Streamlit's default title size so "Christmas party 🎄" fits on one line on small iPhones.
+headingFontSizes = ["2.125rem", "1.75rem", "1.5rem", "1.25rem", "1.125rem", "1rem"]
 baseRadius = "large"
 dataframeHeaderBackgroundColor = "#1F6F43"
 dataframeHeaderTextColor = "#FFFFFF"
