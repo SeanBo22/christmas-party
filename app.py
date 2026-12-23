@@ -212,7 +212,12 @@ else:
         k = selected_name  # keys tied to the guest so fields refresh when the name changes
 
         with st.form("edit_rsvp", border=False, enter_to_submit=False):
-            edit_name = st.text_input("Name", value=selected["name"], key=f"en_{k}")
+            new_name = st.text_input(
+                "Change your name (optional)",
+                placeholder=selected_name,
+                help="Only fill this in to fix a typo or change how your name shows. Leave blank to keep it.",
+                key=f"en_{k}",
+            )
             edit_rsvp = st.segmented_control(
                 "Are you coming?",
                 RSVP_OPTIONS,
@@ -240,7 +245,7 @@ else:
 
         if update_button:
             upsert(
-                (edit_name or "").strip() or selected_name,
+                (new_name or "").strip() or selected_name,
                 edit_rsvp,
                 (edit_bringing or "").strip(),
                 edit_white_elephant,
