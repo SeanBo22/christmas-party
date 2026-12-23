@@ -188,21 +188,18 @@ else:
     maybe = int((df["rsvp"] == "Maybe").sum())
     playing = int((df["white_elephant"] == "Yes").sum())
 
-    with st.grid(3):
+    with st.grid(3, wrap=False, min_column_width=90, gap="xsmall"):
         st.metric("Attending", attending, border=True)
         st.metric("Maybe", maybe, border=True)
-        st.metric("Mystery items", playing, border=True)
+        st.metric("Mystery 🎁", playing, border=True)
 
-    st.dataframe(
-        df,
+    st.table(
+        # st.table wraps long text, so every column fits on small phones.
+        df.rename(
+            columns={"name": "Guest", "rsvp": "RSVP", "bringing": "Bringing", "white_elephant": "Swap"}
+        ),
         hide_index=True,
         alt=f"Guest list: {attending} attending, {maybe} maybe, {playing} in the white elephant",
-        column_config={
-            "name": st.column_config.TextColumn("Guest"),
-            "rsvp": st.column_config.TextColumn("RSVP"),
-            "bringing": st.column_config.TextColumn("Bringing"),
-            "white_elephant": st.column_config.TextColumn("White elephant"),
-        },
     )
 
     # ---- Edit / remove ----
