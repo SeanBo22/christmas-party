@@ -93,15 +93,21 @@ def remove(name):
     save_data(df[df["name"].str.lower() != name.lower()])
 
 
-# Hide the small "Press Enter to submit form" hint under the name and bringing boxes.
-# Streamlit has no setting for it; this targets only those keyed inputs.
+# Pressing Enter in the name or bringing box just leaves the box (the forms only submit by button).
+# Streamlit has no setting for this, so a tiny fixed script handles it.
 st.html(
-    """<style>
-    .st-key-rsvp_name [data-testid="InputInstructions"],
-    .st-key-rsvp_bringing [data-testid="InputInstructions"],
-    [class*="st-key-en_"] [data-testid="InputInstructions"],
-    [class*="st-key-eb_"] [data-testid="InputInstructions"] { display: none; }
-    </style>"""
+    """<script>
+    if (!window.__enterLeavesBox) {
+      window.__enterLeavesBox = true;
+      document.addEventListener("keydown", (e) => {
+        const box = e.target.closest?.(
+          '.st-key-rsvp_name, .st-key-rsvp_bringing, [class*="st-key-en_"], [class*="st-key-eb_"]'
+        );
+        if (e.key === "Enter" && box && e.target.tagName === "INPUT") e.target.blur();
+      }, true);
+    }
+    </script>""",
+    unsafe_allow_javascript=True,
 )
 
 # ---- Header ----
@@ -132,7 +138,7 @@ with st.card("White elephant: from-home edition", icon=":material/redeem:"):
 # ---- RSVP form ----
 st.subheader("RSVP", icon=":material/mail:")
 
-with st.form("rsvp_form", clear_on_submit=True):
+with st.form("rsvp_form", clear_on_submit=True, enter_to_submit=False):
     name = st.text_input(
         "Your name", placeholder="Jane Doe", required=True, key="rsvp_name"
     )
@@ -205,7 +211,7 @@ else:
         selected = df[df["name"] == selected_name].iloc[0]
         k = selected_name  # keys tied to the guest so fields refresh when the name changes
 
-        with st.form("edit_rsvp", border=False):
+        with st.form("edit_rsvp", border=False, enter_to_submit=False):
             edit_name = st.text_input("Name", value=selected["name"], key=f"en_{k}")
             edit_rsvp = st.segmented_control(
                 "Are you coming?",
