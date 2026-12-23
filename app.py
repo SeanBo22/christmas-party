@@ -10,7 +10,6 @@ TITLE = "Christmas party"
 PARTY_DATE = date(2027, 1, 9)
 TIMEZONE = ZoneInfo("America/Denver")  # Mountain time, so the countdown flips at local midnight
 DATE_LONG = "Saturday, January 9"
-DATE_SHORT = "Jan 9"
 TIME = "6:30 PM"
 WORKSHEET = "christmas"  # tab name in the Google Sheet
 
@@ -94,34 +93,28 @@ def remove(name):
 
 
 # ---- Header ----
+days_left = (PARTY_DATE - datetime.now(TIMEZONE).date()).days
+if days_left > 1:
+    countdown = f"{days_left} days to go"
+elif days_left == 1:
+    countdown = "Tomorrow!"
+elif days_left == 0:
+    countdown = "It's party day!"
+else:
+    countdown = "Thanks for coming!"
+
 st.title(f"{TITLE} 🎄", text_alignment="center")
 st.markdown(
-    f"### :red[{DATE_LONG}] · :green[{TIME}]",
+    f"### :red[:material/event: {DATE_LONG}] &nbsp; :green[:material/schedule: {TIME}]",
     text_alignment="center",
 )
-st.markdown(
-    "Join us for festive food, twinkling lights, and plenty of holiday cheer. "
-    "Ugly sweaters strongly encouraged! 🎅✨",
-    text_alignment="center",
-)
+with st.container(horizontal=True, horizontal_alignment="center"):
+    st.badge(countdown, icon=":material/ac_unit:", color="red")
 
-days_left = (PARTY_DATE - datetime.now(TIMEZONE).date()).days
-if days_left > 0:
-    countdown = f"{days_left}"
-elif days_left == 0:
-    countdown = "Today! 🎉"
-else:
-    countdown = "Thanks for coming! 🎄"
-
-with st.grid(3):
-    st.metric("Date", DATE_SHORT, border=True)
-    st.metric("Time", TIME, border=True)
-    st.metric("Days to go", countdown, border=True)
-
-with st.container(border=True):
+with st.card("White elephant: from-home edition", icon=":material/redeem:"):
     st.markdown(
-        "**:material/redeem: White elephant gift exchange**  \n"
-        "Playing? Bring one wrapped gift. Funny, useful, or delightfully weird all count."
+        "No shopping! Wrap something you already own: a regift, a hidden gem, "
+        "or something hilariously weird from the back of your closet."
     )
 
 # ---- RSVP form ----
@@ -181,7 +174,7 @@ else:
     with st.grid(3):
         st.metric("Attending", attending, border=True)
         st.metric("Maybe", maybe, border=True)
-        st.metric("Gifts under the tree", playing, border=True)
+        st.metric("Mystery items", playing, border=True)
 
     st.dataframe(
         df,
